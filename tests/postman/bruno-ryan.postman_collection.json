@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "SOS Idoso - Bruno Ryan - Testes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login base",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cuidado@sosidoso.app\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login base retorna 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-05-ocorrencia-anonima - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/anonymous-occurrences",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"problemType\": \"Queda\",\n  \"matchedInstructionId\": \"queda\",\n  \"severity\": \"alta\",\n  \"triage\": {\n    \"isBreathing\": true\n  },\n  \"actions\": [\n    \"Manter o idoso imóvel\"\n  ],\n  \"gotHelp\": \"sim\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"201\");",
+              "pm.variables.set(\"expectedMessage\", \"Ocorrência anônima registrada\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-05-ocorrencia-anonima - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/anonymous-occurrences",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"problemType\": \"Queda\",\n  \"matchedInstructionId\": \"\",\n  \"severity\": \"alta\",\n  \"gotHelp\": \"sim\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"400\");",
+              "pm.variables.set(\"expectedMessage\", \"Preencha os dados da ocorrência anônima.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-06-busca-primeiros-socorros - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/searches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"elderId\": null,\n  \"query\": \"queda\",\n  \"matchedInstructionId\": \"queda\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"201\");",
+              "pm.variables.set(\"expectedMessage\", \"Busca registrada\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-06-busca-primeiros-socorros - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/searches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"elderId\": null,\n  \"query\": \"\",\n  \"matchedInstructionId\": \"queda\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"400\");",
+              "pm.variables.set(\"expectedMessage\", \"Informe o relato e o tipo de orientacao encontrada.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
