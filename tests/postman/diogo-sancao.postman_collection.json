@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "SOS Idoso - Diogo Sanção - Testes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login base",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cuidado@sosidoso.app\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login base retorna 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-01-cadastro - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana Familiar\",\n  \"email\": \"ana.aluno1@sosidoso.app\",\n  \"password\": \"123456\",\n  \"profileType\": \"family\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"201\");",
+              "pm.variables.set(\"expectedMessage\", \"Conta criada com sucesso\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-01-cadastro - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"ana.aluno1@sosidoso.app\",\n  \"password\": \"123456\",\n  \"profileType\": \"family\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"400\");",
+              "pm.variables.set(\"expectedMessage\", \"Preencha nome, e-mail e senha valida.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-02-login - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cuidado@sosidoso.app\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"200\");",
+              "pm.variables.set(\"expectedMessage\", \"Login realizado com sucesso\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-02-login - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cuidado@sosidoso.app\",\n  \"password\": \"senhaerrada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"401\");",
+              "pm.variables.set(\"expectedMessage\", \"E-mail ou senha inválidos.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
