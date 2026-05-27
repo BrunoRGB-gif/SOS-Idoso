@@ -1,0 +1,16 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="20" x2="132" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B6B9A"/>
+      <stop offset="1" stop-color="#174668"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="42" y1="90" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFCF8E"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="124" height="124" rx="34" fill="url(#bg)"/>
+  <path d="M62 44C62 38.4772 66.4772 34 72 34H88C93.5228 34 98 38.4772 98 44V62H116C121.523 62 126 66.4772 126 72V88C126 93.5228 121.523 98 116 98H98V116C98 121.523 93.5228 126 88 126H72C66.4772 126 62 121.523 62 116V98H44C38.4772 98 34 93.5228 34 88V72C34 66.4772 38.4772 62 44 62H62V44Z" fill="rgba(255,255,255,0.14)"/>
+  <path d="M72 48C72 45.7909 73.7909 44 76 44H84C86.2091 44 88 45.7909 88 48V68H108C110.209 68 112 69.7909 112 72V80C112 82.2091 110.209 84 108 84H88V104C88 106.209 86.2091 108 84 108H76C73.7909 108 72 106.209 72 104V84H52C49.7909 84 48 82.2091 48 80V72C48 69.7909 49.7909 68 52 68H72V48Z" fill="white"/>
+  <path d="M42 100H59L69 84L79 98L88 72L97 92H118" stroke="url(#pulse)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

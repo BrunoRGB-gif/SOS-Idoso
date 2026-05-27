@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOS Idoso</title>
+    <meta
+      name="description"
+      content="Triagem rápida, primeiros socorros e histórico de ocorrências para idosos."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+    <script src="grupo4-contribuicoes.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-shell">
+        <a class="brand" href="#" data-nav="home" aria-label="SOS Idoso">
+          <img class="brand-logo" src="logo-sos-idoso.svg" alt="Logo SOS Idoso" />
+          <span class="brand-copy">
+            <strong class="brand-title">SOS Idoso</strong>
+            <small class="brand-subtitle">Triagem imediata e cuidado compartilhado</small>
+          </span>
+        </a>
+        <div id="headerActions" class="header-actions"></div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section id="screenRoot" class="screen-root"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-shell">
+        <div class="footer-brand">
+          <img class="footer-logo" src="logo-sos-idoso.svg" alt="" aria-hidden="true" />
+          <div>
+            <strong>SOS Idoso</strong>
+            <p>Triagem rápida e cuidado compartilhado.</p>
+          </div>
+        </div>
+        <p class="footer-emergency">Em emergência médica real, ligue 192 imediatamente.</p>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

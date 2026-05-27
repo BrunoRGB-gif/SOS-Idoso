@@ -1,0 +1,15 @@
+{
+  "name": "sos-idoso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma full-stack em JavaScript para triagem inicial, primeiros socorros e acompanhamento compartilhado de idosos.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check app.js"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
