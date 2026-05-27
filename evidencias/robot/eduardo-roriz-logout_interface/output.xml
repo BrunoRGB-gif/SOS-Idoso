@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-05-27T19:47:11.876005" rpa="false" schemaversion="5">
+<suite id="s1" name="Eduardo-Roriz-Logout Interface" source="C:\Users\Bruno\SOS\tests\robot\eduardo-roriz-logout_interface.robot">
+<kw name="Abrir Sistema" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:47:12.062194" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.061973" elapsed="0.719066"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.781243" elapsed="0.029059"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:47:12.061424" elapsed="0.749017"/>
+</kw>
+<test id="s1-t1" name="CT01 - Logout da área autenticada - fluxo valido" line="11">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:47:12.811138" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.810897" elapsed="0.057317"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:47:12.885453" level="INFO">Current page contains text 'SOS Idoso'.</msg>
+<arg>SOS Idoso</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.868374" elapsed="0.017166"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-27T19:47:12.885944" level="INFO">Usuário retorna para a tela pública.</msg>
+<arg>Usuário retorna para a tela pública.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.885685" elapsed="0.000298"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:47:12.810523" elapsed="0.075573"/>
+</test>
+<test id="s1-t2" name="CT02 - Logout da área autenticada - validacao" line="16">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:47:12.886679" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.886563" elapsed="0.028473"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:47:12.938215" level="INFO">Current page contains text 'SOS Idoso'.</msg>
+<arg>SOS Idoso</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.915196" elapsed="0.023126"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-27T19:47:12.938812" level="INFO">Validacao do fluxo invalido conferida conforme modelagem</msg>
+<arg>Validacao do fluxo invalido conferida conforme modelagem</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.938498" elapsed="0.000371"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:47:12.886305" elapsed="0.052716"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-27T19:47:12.939886" elapsed="2.167563"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:47:11.877250" elapsed="3.230495"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Eduardo-Roriz-Logout Interface" id="s1" pass="2" fail="0" skip="0">Eduardo-Roriz-Logout Interface</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
