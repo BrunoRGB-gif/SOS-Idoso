@@ -1,0 +1,223 @@
+{
+  "info": {
+    "name": "SOS Idoso - Arthur Eduardo - Testes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login base",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"cuidado@sosidoso.app\",\n  \"password\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login base retorna 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-03-idosos - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/elders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Maria Lourdes\",\n  \"age\": 79,\n  \"cpf\": \"\",\n  \"conditions\": \"Hipertensão\",\n  \"allergies\": \"Dipirona\",\n  \"medications\": \"Losartana\",\n  \"bloodType\": \"O+\",\n  \"risks\": \"Risco de queda\",\n  \"emergencyContact\": \"Ana - 11999990000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"201\");",
+              "pm.variables.set(\"expectedMessage\", \"Idoso cadastrado com sucesso\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-03-idosos - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/elders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Maria Lourdes\",\n  \"age\": 0,\n  \"emergencyContact\": \"Ana - 11999990000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"400\");",
+              "pm.variables.set(\"expectedMessage\", \"Preencha nome, idade e contato prioritário do perfil.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-04-rede-cuidado - CT01 válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/care-team",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"elderId\": 1,\n  \"name\": \"Carlos Enfermeiro\",\n  \"role\": \"Enfermeiro\",\n  \"phone\": \"11988887777\",\n  \"email\": \"carlos@sosidoso.app\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"201\");",
+              "pm.variables.set(\"expectedMessage\", \"Pessoa adicionada a rede de cuidado\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "api-04-rede-cuidado - CT02 inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/care-team",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"elderId\": 1,\n  \"name\": \"\",\n  \"role\": \"Enfermeiro\",\n  \"phone\": \"11988887777\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.variables.set(\"expectedStatus\", \"400\");",
+              "pm.variables.set(\"expectedMessage\", \"Preencha nome, papel e telefone.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status esperado\", function () { pm.response.to.have.status(Number(pm.variables.get(\"expectedStatus\"))); });",
+              "pm.test(\"Mensagem esperada\", function () { const json = pm.response.json(); const texto = json.error || json.mensagem || json.ok || \"\"; pm.expect(String(texto)).to.include(pm.variables.get(\"expectedMessage\")); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
