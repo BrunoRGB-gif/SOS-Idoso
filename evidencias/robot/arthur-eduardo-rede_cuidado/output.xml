@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-05-27T19:46:42.667950" rpa="false" schemaversion="5">
+<suite id="s1" name="Arthur-Eduardo-Rede Cuidado" source="C:\Users\Bruno\SOS\tests\robot\arthur-eduardo-rede_cuidado.robot">
+<kw name="Abrir Sistema" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:46:42.897101" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:46:42.896853" elapsed="0.880915"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.778223" elapsed="0.034122"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:46:42.896333" elapsed="0.916253"/>
+</kw>
+<test id="s1-t1" name="CT01 - Inclusão de contato na rede de cuidado - fluxo valido" line="11">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:46:43.813242" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.813078" elapsed="0.041007"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:46:43.871783" level="INFO">Current page contains text 'SOS Idoso'.</msg>
+<arg>SOS Idoso</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.854360" elapsed="0.017645"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-27T19:46:43.872733" level="INFO">Pessoa adicionada a rede de cuidado.</msg>
+<arg>Pessoa adicionada a rede de cuidado.</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.872294" elapsed="0.000521"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:46:43.812672" elapsed="0.060364"/>
+</test>
+<test id="s1-t2" name="CT02 - Inclusão de contato na rede de cuidado - validacao" line="16">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:46:43.874186" level="INFO">Opening url 'http://localhost:3000'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.873960" elapsed="0.041201"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-05-27T19:46:43.930159" level="INFO">Current page contains text 'SOS Idoso'.</msg>
+<arg>SOS Idoso</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.915434" elapsed="0.014815"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-05-27T19:46:43.930712" level="INFO">Validacao do fluxo invalido conferida conforme modelagem</msg>
+<arg>Validacao do fluxo invalido conferida conforme modelagem</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.930413" elapsed="0.000352"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:46:43.873426" elapsed="0.057477"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-05-27T19:46:43.931393" elapsed="2.407968"/>
+</kw>
+<status status="PASS" start="2026-05-27T19:46:42.669076" elapsed="3.670500"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Arthur-Eduardo-Rede Cuidado" id="s1" pass="2" fail="0" skip="0">Arthur-Eduardo-Rede Cuidado</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
