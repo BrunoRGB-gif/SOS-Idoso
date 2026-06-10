@@ -1,24 +1,19 @@
 *** Settings ***
-Library    SeleniumLibrary
-Suite Setup    Abrir Sistema
-Suite Teardown    Close Browser
-
-*** Variables ***
-${URL}    http://localhost:3000
-${BROWSER}    chrome
+Resource    resources/sos_idoso_keywords.robot
+Test Setup    Abrir Sistema
+Test Teardown    Fechar Sistema
 
 *** Test Cases ***
-CT01 - Criação de conta da equipe - fluxo valido
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Conta criada com sucesso.
+CT01 - Deve criar conta familiar com dados validos
+    ${email}=    Criar Conta Familiar Nova
+    Page Should Contain    Familiar Teste
+    Page Should Contain    idosos cadastrados
 
-CT02 - Criação de conta da equipe - validacao
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Validacao do fluxo invalido conferida conforme modelagem
-
-*** Keywords ***
-Abrir Sistema
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+CT02 - Deve bloquear cadastro com senha menor que seis caracteres
+    Click Element    css:button[data-nav="auth"]
+    Click Element    css:button[data-nav="auth-register"]
+    Input Text    css:form#registerForm input[name="name"]    Usuario Senha Curta
+    Input Text    css:form#registerForm input[name="email"]    senha.curta@teste.local
+    Input Password    css:form#registerForm input[name="password"]    123
+    Click Button    xpath://form[@id="registerForm"]//button[normalize-space()="Criar conta"]
+    Element Should Be Focused    css:form#registerForm input[name="password"]

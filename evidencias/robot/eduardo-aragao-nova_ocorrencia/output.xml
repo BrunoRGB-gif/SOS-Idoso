@@ -1,67 +1,1094 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-05-27T19:46:59.121902" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-06-09T22:40:31.867764" rpa="false" schemaversion="5">
 <suite id="s1" name="Eduardo-Aragao-Nova Ocorrencia" source="C:\Users\Bruno\SOS\tests\robot\eduardo-aragao-nova_ocorrencia.robot">
-<kw name="Abrir Sistema" type="SETUP">
+<test id="s1-t1" name="CT01 - Deve salvar ocorrencia autenticada no historico" line="7">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:59.304611" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<msg time="2026-06-09T22:40:32.114665" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
 <arg>${URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:46:59.304405" elapsed="0.947336"/>
+<status status="PASS" start="2026-06-09T22:40:32.114437" elapsed="0.753954"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.252018" elapsed="0.039812"/>
+<status status="PASS" start="2026-06-09T22:40:32.868707" elapsed="0.033416"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:46:59.303893" elapsed="0.988103"/>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:40:32.902425" elapsed="0.382977"/>
 </kw>
-<test id="s1-t1" name="CT01 - Nova ocorrência autenticada - fluxo valido" line="11">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:00.292983" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.292695" elapsed="0.036574"/>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.285578" elapsed="0.013097"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:32.113823" elapsed="1.184973"/>
+</kw>
+<kw name="Criar Conta Familiar Nova" owner="sos_idoso_keywords">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-06-09T22:40:33.299691" level="INFO">${stamp} = 20260609224033299602</msg>
+<var>${stamp}</var>
+<arg>result_format=%Y%m%d%H%M%S%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.299445" elapsed="0.000277"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T22:40:33.300111" level="INFO">${email} = familiar.20260609224033299602@teste.local</msg>
+<var>${email}</var>
+<arg>familiar.${stamp}@teste.local</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.299822" elapsed="0.000313"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.300528" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.300223" elapsed="0.098393"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-nav="auth-register"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.399144" elapsed="0.035618"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.435120" level="INFO">Clicking element 'css:button[data-nav="auth-register"]'.</msg>
+<arg>css:button[data-nav="auth-register"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.434919" elapsed="0.095374"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.530457" elapsed="0.016091"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.546971" level="INFO">Typing text 'Familiar Teste 20260609224033299602' into text field 'css:form#registerForm input[name="name"]'.</msg>
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>Familiar Teste ${stamp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.546717" elapsed="0.123437"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.670581" level="INFO">Typing text 'familiar.20260609224033299602@teste.local' into text field 'css:form#registerForm input[name="email"]'.</msg>
+<arg>css:form#registerForm input[name="email"]</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.670323" elapsed="0.092095"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.762973" level="INFO">Typing password into text field 'css:form#registerForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:40:33.798684" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#registerForm input[name="password"]</arg>
+<arg>123456</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.762625" elapsed="0.075161"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.838140" level="INFO">Selecting options from selection list 'css:form#registerForm select[name="profileType"]' by value family.</msg>
+<arg>css:form#registerForm select[name="profileType"]</arg>
+<arg>family</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.837933" elapsed="0.037332"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:33.875594" level="INFO">Submitting form 'css:form#registerForm'.</msg>
+<arg>css:form#registerForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.875410" elapsed="0.015023"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Familiar Teste</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:33.890588" elapsed="0.215642"/>
+</kw>
+<return>
+<value>${email}</value>
+<status status="PASS" start="2026-06-09T22:40:34.106374" elapsed="0.000087"/>
+</return>
+<status status="PASS" start="2026-06-09T22:40:33.299145" elapsed="0.807587"/>
+</kw>
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-06-09T22:40:34.107136" level="INFO">${stamp} = 224034107037</msg>
+<var>${stamp}</var>
+<arg>result_format=%H%M%S%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.106880" elapsed="0.000283"/>
+</kw>
+<kw name="Cadastrar Idoso Com Dados" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-nav="elder-form"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.107598" elapsed="0.014766"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.123070" level="INFO">Clicking element 'css:button[data-nav="elder-form"]'.</msg>
+<arg>css:button[data-nav="elder-form"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.122678" elapsed="0.041428"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#elderForm input[name="name"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.164259" elapsed="0.014951"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.179617" level="INFO">Typing text 'Idoso Ocorrencia 224034107037' into text field 'css:form#elderForm input[name="name"]'.</msg>
+<arg>css:form#elderForm input[name="name"]</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.179374" elapsed="0.064878"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.244796" level="INFO">Typing text '78' into text field 'css:form#elderForm input[name="age"]'.</msg>
+<arg>css:form#elderForm input[name="age"]</arg>
+<arg>${idade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.244501" elapsed="0.047265"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.292126" level="INFO">Typing text 'Hipertensao controlada' into text field 'css:form#elderForm textarea[name="conditions"]'.</msg>
+<arg>css:form#elderForm textarea[name="conditions"]</arg>
+<arg>Hipertensao controlada</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.291919" elapsed="0.052277"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.345018" level="INFO">Typing text 'Risco de queda' into text field 'css:form#elderForm textarea[name="risks"]'.</msg>
+<arg>css:form#elderForm textarea[name="risks"]</arg>
+<arg>Risco de queda</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.344583" elapsed="0.092010"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.436982" level="INFO">Typing text 'Ana - 61999999999' into text field 'css:form#elderForm textarea[name="emergencyContact"]'.</msg>
+<arg>css:form#elderForm textarea[name="emergencyContact"]</arg>
+<arg>Ana - 61999999999</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.436760" elapsed="0.116976"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.557323" level="INFO">Submitting form 'css:form#elderForm'.</msg>
+<arg>css:form#elderForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.554384" elapsed="0.040639"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${nome}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.595259" elapsed="0.240030"/>
+</kw>
+<arg>Idoso Ocorrencia ${stamp}</arg>
+<arg>78</arg>
+<status status="PASS" start="2026-06-09T22:40:34.107329" elapsed="0.728123"/>
+</kw>
+<kw name="Iniciar Triagem Autenticada" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-start-auth-flow]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.836228" elapsed="0.022463"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.859424" elapsed="0.017982"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.877979" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-start-auth-flow]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.877652" elapsed="0.006368"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.884542" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-start-auth-flow]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.884261" elapsed="0.017667"/>
+</kw>
+<arg>button[data-start-auth-flow]</arg>
+<status status="PASS" start="2026-06-09T22:40:34.859027" elapsed="0.043026"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>acontecendo</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.902176" elapsed="0.014408"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:34.917126" level="INFO">Clicking element 'css:button[data-select-problem="queda"]'.</msg>
+<arg>css:button[data-select-problem="queda"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:34.916838" elapsed="0.092449"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Triagem</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.009549" elapsed="0.015688"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:34.835762" elapsed="0.189674"/>
+</kw>
+<kw name="Responder Triagem Com Nao" owner="sos_idoso_keywords">
+<for flavor="IN RANGE">
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.026384" elapsed="0.019796"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.046898" elapsed="0.017339"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.064786" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.064501" elapsed="0.006234"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.071319" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.071009" elapsed="0.009797"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.046492" elapsed="0.034497"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-06-09T22:40:35.026270" elapsed="0.054800"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.081519" elapsed="0.017668"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.099757" elapsed="0.012744"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.113077" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.112741" elapsed="0.004647"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.117875" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.117635" elapsed="0.004303"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.099481" elapsed="0.022619"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-06-09T22:40:35.081325" elapsed="0.040843"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.122548" elapsed="0.011775"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.134914" elapsed="0.010129"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.145407" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.145238" elapsed="0.002751"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.148389" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.148176" elapsed="0.004326"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.134586" elapsed="0.018082"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-06-09T22:40:35.122380" elapsed="0.030358"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.153063" elapsed="0.014672"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.168492" elapsed="0.011267"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.180210" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.179969" elapsed="0.004270"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.184778" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.184510" elapsed="0.006725"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.168071" elapsed="0.023315"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-06-09T22:40:35.152924" elapsed="0.038527"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.191882" elapsed="0.012749"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.205570" elapsed="0.012044"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.218036" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.217810" elapsed="0.003310"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.221731" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.221288" elapsed="0.008692"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.205160" elapsed="0.025003"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-06-09T22:40:35.191729" elapsed="0.038498"/>
+</iter>
+<var>${i}</var>
+<value>5</value>
+<status status="PASS" start="2026-06-09T22:40:35.026037" elapsed="0.204264"/>
+</for>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>O que fazer agora</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.230515" elapsed="0.010242"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:35.025732" elapsed="0.215178"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.241538" elapsed="0.028622"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.270954" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-orientation-next]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.270530" elapsed="0.009820"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.281061" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-orientation-next]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.280626" elapsed="0.009424"/>
+</kw>
+<arg>button[data-orientation-next]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.241147" elapsed="0.049159"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Quem pode ser avisado</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.290594" elapsed="0.017660"/>
+</kw>
+<kw name="Clicar Primeiro Botao Com Texto" owner="sos_idoso_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.309872" level="INFO">Executing JavaScript:
+[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `Continuar`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `${texto}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.309446" elapsed="0.007275"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.317263" level="INFO">Executing JavaScript:
+[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `Continuar`).click();
+Without any arguments.</msg>
+<arg>[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `${texto}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.316962" elapsed="0.007721"/>
+</kw>
+<arg>Continuar</arg>
+<status status="PASS" start="2026-06-09T22:40:35.308804" elapsed="0.016067"/>
+</kw>
+<kw name="Salvar Ocorrencia Autenticada" owner="sos_idoso_keywords">
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.326043" elapsed="0.016072"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.342609" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-final-help="nao"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.342355" elapsed="0.005374"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.348150" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-final-help="nao"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.347928" elapsed="0.004964"/>
+</kw>
+<arg>button[data-final-help="nao"]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.325587" elapsed="0.027472"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-save-flow-occurrence]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.353262" elapsed="0.017436"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.371324" elapsed="0.015715"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.387538" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-save-flow-occurrence]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.387272" elapsed="0.007401"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.395387" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-save-flow-occurrence]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.394973" elapsed="0.012600"/>
+</kw>
+<arg>button[data-save-flow-occurrence]</arg>
+<status status="PASS" start="2026-06-09T22:40:35.370960" elapsed="0.036769"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" owner="BuiltIn">
+<kw name="Alert Should Be Present" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:35.408750" level="INFO">HANDLE::&lt;class 'NoneType'&gt;::None</msg>
+<arg>action=ACCEPT</arg>
+<doc>Verifies that an alert is present and by default, accepts it.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.408554" elapsed="0.005003"/>
+</kw>
+<arg>Alert Should Be Present</arg>
+<arg>action=ACCEPT</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.407946" elapsed="0.005744"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>salva</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:35.413898" elapsed="0.220730"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:35.325151" elapsed="0.309576"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:00.346090" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
+<msg time="2026-06-09T22:40:35.646215" level="INFO">Current page contains text 'Hist'.</msg>
+<arg>Hist</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.329485" elapsed="0.016745"/>
+<status status="PASS" start="2026-06-09T22:40:35.634837" elapsed="0.011497"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:47:00.346841" level="INFO">Ocorrência salva no histórico.</msg>
-<arg>Ocorrência salva no histórico.</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.346440" elapsed="0.000466"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:47:00.292122" elapsed="0.054954"/>
-</test>
-<test id="s1-t2" name="CT02 - Nova ocorrência autenticada - validacao" line="16">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:00.348203" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.347970" elapsed="0.041079"/>
-</kw>
-<kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:00.400125" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
-<doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.389310" elapsed="0.010902"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:47:00.400582" level="INFO">Validacao do fluxo invalido conferida conforme modelagem</msg>
-<arg>Validacao do fluxo invalido conferida conforme modelagem</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.400347" elapsed="0.000274"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:47:00.347459" elapsed="0.053266"/>
-</test>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-05-27T19:47:00.401202" elapsed="2.223018"/>
+<status status="PASS" start="2026-06-09T22:40:35.647040" elapsed="2.263000"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:46:59.123769" elapsed="3.501067"/>
+<status status="PASS" start="2026-06-09T22:40:35.646687" elapsed="2.263607"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:32.113222" elapsed="5.797180"/>
+</test>
+<test id="s1-t2" name="CT02 - Deve exigir resposta sobre ajuda antes de salvar ocorrencia" line="19">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:37.913433" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-09T22:40:37.912887" elapsed="0.885698"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-09T22:40:38.798807" elapsed="0.049159"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:40:38.848221" elapsed="0.406496"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.255289" elapsed="0.013302"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:37.912066" elapsed="1.356671"/>
+</kw>
+<kw name="Criar Conta Familiar Nova" owner="sos_idoso_keywords">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-06-09T22:40:39.269616" level="INFO">${stamp} = 20260609224039269525</msg>
+<var>${stamp}</var>
+<arg>result_format=%Y%m%d%H%M%S%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.269341" elapsed="0.000312"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T22:40:39.270135" level="INFO">${email} = familiar.20260609224039269525@teste.local</msg>
+<var>${email}</var>
+<arg>familiar.${stamp}@teste.local</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.269778" elapsed="0.000391"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.270566" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.270332" elapsed="0.104245"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-nav="auth-register"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.374857" elapsed="0.026511"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.401969" level="INFO">Clicking element 'css:button[data-nav="auth-register"]'.</msg>
+<arg>css:button[data-nav="auth-register"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.401620" elapsed="0.101309"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.503153" elapsed="0.025051"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.529713" level="INFO">Typing text 'Familiar Teste 20260609224039269525' into text field 'css:form#registerForm input[name="name"]'.</msg>
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>Familiar Teste ${stamp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.529057" elapsed="0.203974"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.734022" level="INFO">Typing text 'familiar.20260609224039269525@teste.local' into text field 'css:form#registerForm input[name="email"]'.</msg>
+<arg>css:form#registerForm input[name="email"]</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.733415" elapsed="0.120568"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.854883" level="INFO">Typing password into text field 'css:form#registerForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:40:39.884984" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#registerForm input[name="password"]</arg>
+<arg>123456</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.854470" elapsed="0.079175"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:39.934320" level="INFO">Selecting options from selection list 'css:form#registerForm select[name="profileType"]' by value family.</msg>
+<arg>css:form#registerForm select[name="profileType"]</arg>
+<arg>family</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-06-09T22:40:39.933922" elapsed="0.075131"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.009709" level="INFO">Submitting form 'css:form#registerForm'.</msg>
+<arg>css:form#registerForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.009359" elapsed="0.026724"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Familiar Teste</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.036356" elapsed="0.221907"/>
+</kw>
+<return>
+<value>${email}</value>
+<status status="PASS" start="2026-06-09T22:40:40.258377" elapsed="0.000072"/>
+</return>
+<status status="PASS" start="2026-06-09T22:40:39.269029" elapsed="0.989567"/>
+</kw>
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-06-09T22:40:40.258972" level="INFO">${stamp} = 224040258893</msg>
+<var>${stamp}</var>
+<arg>result_format=%H%M%S%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.258730" elapsed="0.000272"/>
+</kw>
+<kw name="Cadastrar Idoso Com Dados" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-nav="elder-form"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.259483" elapsed="0.016084"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.276176" level="INFO">Clicking element 'css:button[data-nav="elder-form"]'.</msg>
+<arg>css:button[data-nav="elder-form"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.275837" elapsed="0.052900"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#elderForm input[name="name"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.329053" elapsed="0.016118"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.345623" level="INFO">Typing text 'Idoso Validacao 224040258893' into text field 'css:form#elderForm input[name="name"]'.</msg>
+<arg>css:form#elderForm input[name="name"]</arg>
+<arg>${nome}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.345350" elapsed="0.073342"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.419284" level="INFO">Typing text '78' into text field 'css:form#elderForm input[name="age"]'.</msg>
+<arg>css:form#elderForm input[name="age"]</arg>
+<arg>${idade}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.418913" elapsed="0.080553"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.499921" level="INFO">Typing text 'Hipertensao controlada' into text field 'css:form#elderForm textarea[name="conditions"]'.</msg>
+<arg>css:form#elderForm textarea[name="conditions"]</arg>
+<arg>Hipertensao controlada</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.499661" elapsed="0.078998"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.579715" level="INFO">Typing text 'Risco de queda' into text field 'css:form#elderForm textarea[name="risks"]'.</msg>
+<arg>css:form#elderForm textarea[name="risks"]</arg>
+<arg>Risco de queda</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.579079" elapsed="0.070059"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.650400" level="INFO">Typing text 'Ana - 61999999999' into text field 'css:form#elderForm textarea[name="emergencyContact"]'.</msg>
+<arg>css:form#elderForm textarea[name="emergencyContact"]</arg>
+<arg>Ana - 61999999999</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.649692" elapsed="0.109455"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:40.760226" level="INFO">Submitting form 'css:form#elderForm'.</msg>
+<arg>css:form#elderForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.759618" elapsed="0.020885"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${nome}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.780752" elapsed="0.218512"/>
+</kw>
+<arg>Idoso Validacao ${stamp}</arg>
+<arg>78</arg>
+<status status="PASS" start="2026-06-09T22:40:40.259180" elapsed="0.740203"/>
+</kw>
+<kw name="Iniciar Triagem Autenticada" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-start-auth-flow]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:40.999741" elapsed="0.016739"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.016926" elapsed="0.016125"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.033747" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-start-auth-flow]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.033356" elapsed="0.005132"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.040777" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-start-auth-flow]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.039390" elapsed="0.015961"/>
+</kw>
+<arg>button[data-start-auth-flow]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.016689" elapsed="0.039163"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>acontecendo</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.056551" elapsed="0.012159"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.069309" level="INFO">Clicking element 'css:button[data-select-problem="queda"]'.</msg>
+<arg>css:button[data-select-problem="queda"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.069004" elapsed="0.073764"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Triagem</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.143081" elapsed="0.011858"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:40.999540" elapsed="0.156082"/>
+</kw>
+<kw name="Responder Triagem Com Nao" owner="sos_idoso_keywords">
+<for flavor="IN RANGE">
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.157182" elapsed="0.012547"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.170176" elapsed="0.010749"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.181279" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.181091" elapsed="0.003965"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.185416" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.185223" elapsed="0.006799"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.169933" elapsed="0.022247"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-06-09T22:40:41.156999" elapsed="0.035267"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.192691" elapsed="0.013738"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.207598" elapsed="0.009484"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.217579" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.217318" elapsed="0.003309"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.221015" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.220803" elapsed="0.007889"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.207004" elapsed="0.021840"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-06-09T22:40:41.192532" elapsed="0.036412"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.229319" elapsed="0.044983"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.275852" elapsed="0.010471"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.286634" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.286466" elapsed="0.004176"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.291044" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.290868" elapsed="0.004204"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.275294" elapsed="0.019923"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-06-09T22:40:41.229177" elapsed="0.066192"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.295792" elapsed="0.013257"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.309686" elapsed="0.015602"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.325874" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.325583" elapsed="0.003430"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.329410" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.329200" elapsed="0.003771"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.309340" elapsed="0.023790"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-06-09T22:40:41.295638" elapsed="0.037568"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-triage-value="false"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.333601" elapsed="0.014625"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.348778" elapsed="0.010321"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.359449" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.359263" elapsed="0.002518"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.362050" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-triage-value="false"]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.361903" elapsed="0.007644"/>
+</kw>
+<arg>button[data-triage-value="false"]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.348537" elapsed="0.021113"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-06-09T22:40:41.333430" elapsed="0.036344"/>
+</iter>
+<var>${i}</var>
+<value>5</value>
+<status status="PASS" start="2026-06-09T22:40:41.156523" elapsed="0.213377"/>
+</for>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>O que fazer agora</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.370248" elapsed="0.010458"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:41.156097" elapsed="0.224818"/>
+</kw>
+<kw name="Clicar Por Css" owner="sos_idoso_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:${selector}</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.381841" elapsed="0.017774"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.400250" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-orientation-next]`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.399846" elapsed="0.007668"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.408483" level="INFO">Executing JavaScript:
+document.querySelector(`button[data-orientation-next]`).click();
+Without any arguments.</msg>
+<arg>document.querySelector(`${selector}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.408120" elapsed="0.005340"/>
+</kw>
+<arg>button[data-orientation-next]</arg>
+<status status="PASS" start="2026-06-09T22:40:41.381311" elapsed="0.032247"/>
+</kw>
+<kw name="Clicar Primeiro Botao Com Texto" owner="sos_idoso_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.414118" level="INFO">Executing JavaScript:
+[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `Continuar`).scrollIntoView({block: "center"});
+Without any arguments.</msg>
+<arg>[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `${texto}`).scrollIntoView({block: "center"});</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.413959" elapsed="0.003439"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.417719" level="INFO">Executing JavaScript:
+[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `Continuar`).click();
+Without any arguments.</msg>
+<arg>[...document.querySelectorAll("button")].find((button) =&gt; button.textContent.trim() === `${texto}`).click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.417539" elapsed="0.003922"/>
+</kw>
+<arg>Continuar</arg>
+<status status="PASS" start="2026-06-09T22:40:41.413722" elapsed="0.008055"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.438642" level="INFO">Element 'css:button[data-final-help="sim"]' is displayed.</msg>
+<arg>css:button[data-final-help="sim"]</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.422058" elapsed="0.016811"/>
+</kw>
+<kw name="Page Should Not Contain" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:41.457144" level="INFO">Current page does not contain text 'Salvar no historico'.</msg>
+<arg>Salvar no historico</arg>
+<doc>Verifies the current page does not contain ``text``.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.439149" elapsed="0.018140"/>
+</kw>
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-09T22:40:41.458007" elapsed="2.233843"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:41.457685" elapsed="2.234377"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:37.911055" elapsed="5.781107"/>
+</test>
+<status status="PASS" start="2026-06-09T22:40:31.868943" elapsed="11.824420"/>
 </suite>
 <statistics>
 <total>

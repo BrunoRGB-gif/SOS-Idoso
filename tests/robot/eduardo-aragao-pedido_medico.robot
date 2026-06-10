@@ -1,24 +1,27 @@
 *** Settings ***
-Library    SeleniumLibrary
-Suite Setup    Abrir Sistema
-Suite Teardown    Close Browser
-
-*** Variables ***
-${URL}    http://localhost:3000
-${BROWSER}    chrome
+Resource    resources/sos_idoso_keywords.robot
+Test Setup    Abrir Sistema
+Test Teardown    Fechar Sistema
 
 *** Test Cases ***
-CT01 - Pedido de ajuda médica pela interface - fluxo valido
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Pedido médico enviado para a plataforma.
+CT01 - Deve abrir pedido medico a partir de ocorrencia autenticada
+    Criar Conta Familiar Nova
+    ${stamp}=    Get Current Date    result_format=%H%M%S%f
+    Cadastrar Idoso Com Dados    Idoso Pedido ${stamp}    81
+    Iniciar Triagem Autenticada
+    Responder Triagem Com Nao
+    Clicar Por Css    button[data-orientation-next]
+    Clicar Primeiro Botao Com Texto    Continuar
+    Pedir Ajuda Medica
+    Page Should Contain    Pedidos
 
-CT02 - Pedido de ajuda médica pela interface - validacao
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Validacao do fluxo invalido conferida conforme modelagem
-
-*** Keywords ***
-Abrir Sistema
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+CT02 - Deve manter botao de pedido medico disponivel quando ajuda nao foi conseguida
+    Criar Conta Familiar Nova
+    ${stamp}=    Get Current Date    result_format=%H%M%S%f
+    Cadastrar Idoso Com Dados    Idoso Pedido Botao ${stamp}    82
+    Iniciar Triagem Autenticada
+    Responder Triagem Com Nao
+    Clicar Por Css    button[data-orientation-next]
+    Clicar Primeiro Botao Com Texto    Continuar
+    Clicar Por Css    button[data-final-help="nao"]
+    Element Should Be Visible    css:button[data-request-medical]

@@ -1,67 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-05-27T19:47:06.969108" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-06-09T22:42:40.852353" rpa="false" schemaversion="5">
 <suite id="s1" name="Eduardo-Roriz-Historico Ocorrencias" source="C:\Users\Bruno\SOS\tests\robot\eduardo-roriz-historico_ocorrencias.robot">
-<kw name="Abrir Sistema" type="SETUP">
+<test id="s1-t1" name="CT01 - Deve abrir historico de ocorrencias pela area da equipe" line="7">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:07.153479" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<msg time="2026-06-09T22:42:41.058787" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
 <arg>${URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.153241" elapsed="0.744329"/>
+<status status="PASS" start="2026-06-09T22:42:41.058365" elapsed="0.813804"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.897782" elapsed="0.028916"/>
+<status status="PASS" start="2026-06-09T22:42:41.872469" elapsed="0.040101"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:47:07.152704" elapsed="0.774291"/>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:42:41.912881" elapsed="0.389210"/>
 </kw>
-<test id="s1-t1" name="CT01 - Consulta de histórico pela interface - fluxo valido" line="11">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:07.928944" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.928503" elapsed="0.034363"/>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:42.302248" elapsed="0.011174"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:41.056881" elapsed="1.256743"/>
+</kw>
+<kw name="Entrar Como Cuidador" owner="sos_idoso_keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:42.314379" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:42.314059" elapsed="0.057434"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#loginForm input[name="email"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:42:42.371644" elapsed="0.032024"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:42.405263" level="INFO">Typing text 'cuidado@sosidoso.app' into text field 'css:form#loginForm input[name="email"]'.</msg>
+<arg>css:form#loginForm input[name="email"]</arg>
+<arg>cuidado@sosidoso.app</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:42.404249" elapsed="0.420893"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:42.827325" level="INFO">Typing password into text field 'css:form#loginForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:42:42.933203" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#loginForm input[name="password"]</arg>
+<arg>123456</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:42.826117" elapsed="0.269801"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:43.097958" level="INFO">Submitting form 'css:form#loginForm'.</msg>
+<arg>css:form#loginForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:43.096869" elapsed="0.088935"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Ana Paula</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:43.186330" elapsed="0.418956"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:42.313842" elapsed="1.291931"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:43.607905" level="INFO">Clicking element 'css:button[data-nav="history"]'.</msg>
+<arg>css:button[data-nav="history"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:43.606350" elapsed="0.447822"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Hist</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:44.054996" elapsed="0.083898"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:07.982736" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
+<msg time="2026-06-09T22:42:44.214456" level="INFO">Current page contains text 'Ocorr'.</msg>
+<arg>Ocorr</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.963182" elapsed="0.019706"/>
+<status status="PASS" start="2026-06-09T22:42:44.139523" elapsed="0.075275"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:47:07.983632" level="INFO">Histórico de ocorrências exibido.</msg>
-<arg>Histórico de ocorrências exibido.</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.983151" elapsed="0.000573"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:47:07.927264" elapsed="0.056687"/>
-</test>
-<test id="s1-t2" name="CT02 - Consulta de histórico pela interface - validacao" line="16">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:07.985080" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:47:07.984921" elapsed="0.028354"/>
-</kw>
-<kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:47:08.042649" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
-<doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:47:08.013474" elapsed="0.029468"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:47:08.043973" level="INFO">Validacao do fluxo invalido conferida conforme modelagem</msg>
-<arg>Validacao do fluxo invalido conferida conforme modelagem</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:47:08.043423" elapsed="0.000629"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:47:07.984395" elapsed="0.059829"/>
-</test>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-05-27T19:47:08.044922" elapsed="3.426001"/>
+<status status="PASS" start="2026-06-09T22:42:44.217090" elapsed="4.308245"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:47:06.970320" elapsed="4.500852"/>
+<status status="PASS" start="2026-06-09T22:42:44.215866" elapsed="4.309930"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:41.056035" elapsed="7.470241"/>
+</test>
+<test id="s1-t2" name="CT02 - Deve abrir detalhe de uma ocorrencia quando houver registro" line="13">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:48.530418" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-09T22:42:48.529921" elapsed="0.750895"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.281153" elapsed="0.029284"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.310720" elapsed="0.392270"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.703273" elapsed="0.019575"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:48.529138" elapsed="1.193894"/>
+</kw>
+<kw name="Entrar Como Cuidador" owner="sos_idoso_keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:49.724555" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.723943" elapsed="0.105529"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#loginForm input[name="email"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.829763" elapsed="0.022790"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:49.853220" level="INFO">Typing text 'cuidado@sosidoso.app' into text field 'css:form#loginForm input[name="email"]'.</msg>
+<arg>css:form#loginForm input[name="email"]</arg>
+<arg>cuidado@sosidoso.app</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:49.852832" elapsed="0.166840"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:50.020373" level="INFO">Typing password into text field 'css:form#loginForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:42:50.079453" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#loginForm input[name="password"]</arg>
+<arg>123456</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.019948" elapsed="0.110146"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:50.130605" level="INFO">Submitting form 'css:form#loginForm'.</msg>
+<arg>css:form#loginForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.130342" elapsed="0.023873"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Ana Paula</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.154441" elapsed="0.218870"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:49.723333" elapsed="0.650072"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:50.376412" level="INFO">Clicking element 'css:button[data-nav="history"]'.</msg>
+<arg>css:button[data-nav="history"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.374527" elapsed="0.054640"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Hist</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.429470" elapsed="0.007717"/>
+</kw>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:50.447097" level="INFO">${total_ocorrencias} = 0</msg>
+<var>${total_ocorrencias}</var>
+<arg>css:button[data-view-occurrence]</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.437346" elapsed="0.009801"/>
+</kw>
+<if>
+<branch type="IF" condition="${total_ocorrencias} &gt; 0">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>css:button[data-view-occurrence]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-06-09T22:42:50.447484" elapsed="0.000024"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Detalhe</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="NOT RUN" start="2026-06-09T22:42:50.447576" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-06-09T22:42:50.447270" elapsed="0.000349"/>
+</branch>
+<branch type="ELSE">
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:42:50.455122" level="INFO">Current page contains text 'Nenhuma'.</msg>
+<arg>Nenhuma</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.447719" elapsed="0.007482"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:50.447656" elapsed="0.007597"/>
+</branch>
+<status status="PASS" start="2026-06-09T22:42:50.447239" elapsed="0.008053"/>
+</if>
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-09T22:42:50.455688" elapsed="2.186212"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:50.455482" elapsed="2.186579"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:42:48.527391" elapsed="4.114743"/>
+</test>
+<status status="PASS" start="2026-06-09T22:42:40.854242" elapsed="11.788456"/>
 </suite>
 <statistics>
 <total>

@@ -1,24 +1,19 @@
 *** Settings ***
-Library    SeleniumLibrary
-Suite Setup    Abrir Sistema
-Suite Teardown    Close Browser
-
-*** Variables ***
-${URL}    http://localhost:3000
-${BROWSER}    chrome
+Resource    resources/sos_idoso_keywords.robot
+Test Setup    Abrir Sistema
+Test Teardown    Fechar Sistema
 
 *** Test Cases ***
-CT01 - Logout da área autenticada - fluxo valido
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Usuário retorna para a tela pública.
+CT01 - Deve encerrar sessao e voltar para area publica
+    Entrar Como Cuidador
+    Click Element    css:button[data-logout]
+    Alert Should Be Present    action=ACCEPT
+    Wait Until Page Contains    Descreva o que aconteceu    ${TIMEOUT}
+    Element Should Be Visible    css:button[data-nav="auth"]
 
-CT02 - Logout da área autenticada - validacao
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Validacao do fluxo invalido conferida conforme modelagem
-
-*** Keywords ***
-Abrir Sistema
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+CT02 - Deve ocultar botoes da area logada depois do logout
+    Entrar Como Cuidador
+    Click Element    css:button[data-logout]
+    Alert Should Be Present    action=ACCEPT
+    Wait Until Page Contains    Descreva o que aconteceu    ${TIMEOUT}
+    Page Should Not Contain Element    css:button[data-logout]

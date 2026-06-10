@@ -1,24 +1,17 @@
 *** Settings ***
-Library    SeleniumLibrary
-Suite Setup    Abrir Sistema
-Suite Teardown    Close Browser
-
-*** Variables ***
-${URL}    http://localhost:3000
-${BROWSER}    chrome
+Resource    resources/sos_idoso_keywords.robot
+Test Setup    Abrir Sistema
+Test Teardown    Fechar Sistema
 
 *** Test Cases ***
-CT01 - Login na área da equipe - fluxo valido
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Login realizado com sucesso.
+CT01 - Deve entrar na area da equipe com credenciais validas
+    Entrar Como Cuidador
+    Page Should Contain    Ana Paula
+    Page Should Contain Element    css:button[data-start-auth-flow]
 
-CT02 - Login na área da equipe - validacao
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Validacao do fluxo invalido conferida conforme modelagem
-
-*** Keywords ***
-Abrir Sistema
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+CT02 - Deve exibir erro para senha invalida
+    Click Element    css:button[data-nav="auth"]
+    Input Text    css:form#loginForm input[name="email"]    cuidado@sosidoso.app
+    Input Password    css:form#loginForm input[name="password"]    senhaerrada
+    Submit Form    css:form#loginForm
+    Wait Until Page Contains    senha    ${TIMEOUT}

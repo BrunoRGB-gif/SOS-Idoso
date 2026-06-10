@@ -1,24 +1,16 @@
 *** Settings ***
-Library    SeleniumLibrary
-Suite Setup    Abrir Sistema
-Suite Teardown    Close Browser
-
-*** Variables ***
-${URL}    http://localhost:3000
-${BROWSER}    chrome
+Resource    resources/sos_idoso_keywords.robot
+Test Setup    Abrir Sistema
+Test Teardown    Fechar Sistema
 
 *** Test Cases ***
-CT01 - Triagem pública de emergência - fluxo valido
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Orientação de primeiros socorros exibida.
+CT01 - Deve iniciar triagem publica por relato de queda
+    Iniciar Triagem Publica Por Texto    Minha avo caiu no banheiro e sente dor na perna.
+    Page Should Contain    Queda
+    Page Should Contain    Passo 1
 
-CT02 - Triagem pública de emergência - validacao
-    Go To    ${URL}
-    Page Should Contain    SOS Idoso
-    Log    Validacao do fluxo invalido conferida conforme modelagem
-
-*** Keywords ***
-Abrir Sistema
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+CT02 - Deve exibir orientacao apos responder perguntas da triagem
+    Iniciar Triagem Publica Por Texto    Minha avo caiu no banheiro e sente dor na perna.
+    Responder Triagem Com Nao
+    Page Should Contain    O que fazer agora
+    Page Should Contain Element    css:.orientation-actions

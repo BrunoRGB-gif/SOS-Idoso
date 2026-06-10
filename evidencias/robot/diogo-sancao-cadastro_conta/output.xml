@@ -1,67 +1,224 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-05-27T19:46:50.684234" rpa="false" schemaversion="5">
+<robot generator="Robot 7.4.2 (Python 3.14.3 on win32)" generated="2026-06-09T22:40:12.080723" rpa="false" schemaversion="5">
 <suite id="s1" name="Diogo-Sancao-Cadastro Conta" source="C:\Users\Bruno\SOS\tests\robot\diogo-sancao-cadastro_conta.robot">
-<kw name="Abrir Sistema" type="SETUP">
+<test id="s1-t1" name="CT01 - Deve criar conta familiar com dados validos" line="7">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:51.006126" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<msg time="2026-06-09T22:40:12.280363" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
 <arg>${URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.005604" elapsed="0.759582"/>
+<status status="PASS" start="2026-06-09T22:40:12.280148" elapsed="0.756022"/>
 </kw>
 <kw name="Maximize Browser Window" owner="SeleniumLibrary">
 <doc>Maximizes current browser window.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.765413" elapsed="0.024586"/>
+<status status="PASS" start="2026-06-09T22:40:13.036451" elapsed="0.040998"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:46:51.004714" elapsed="0.785456"/>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.077674" elapsed="0.363472"/>
 </kw>
-<test id="s1-t1" name="CT01 - Criação de conta da equipe - fluxo valido" line="11">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:51.791012" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.790797" elapsed="0.036524"/>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.441315" elapsed="0.010861"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:12.279600" elapsed="1.172688"/>
+</kw>
+<kw name="Criar Conta Familiar Nova" owner="sos_idoso_keywords">
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-06-09T22:40:13.453269" level="INFO">${stamp} = 20260609224013453169</msg>
+<var>${stamp}</var>
+<arg>result_format=%Y%m%d%H%M%S%f</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.452911" elapsed="0.000397"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-09T22:40:13.453705" level="INFO">${email} = familiar.20260609224013453169@teste.local</msg>
+<var>${email}</var>
+<arg>familiar.${stamp}@teste.local</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.453413" elapsed="0.000315"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.454097" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.453820" elapsed="0.078751"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[data-nav="auth-register"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.532731" elapsed="0.020889"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.556269" level="INFO">Clicking element 'css:button[data-nav="auth-register"]'.</msg>
+<arg>css:button[data-nav="auth-register"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.554206" elapsed="0.101853"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.656855" elapsed="0.013955"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.671991" level="INFO">Typing text 'Familiar Teste 20260609224013453169' into text field 'css:form#registerForm input[name="name"]'.</msg>
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>Familiar Teste ${stamp}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.670957" elapsed="0.119702"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.791085" level="INFO">Typing text 'familiar.20260609224013453169@teste.local' into text field 'css:form#registerForm input[name="email"]'.</msg>
+<arg>css:form#registerForm input[name="email"]</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.790829" elapsed="0.096337"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.887602" level="INFO">Typing password into text field 'css:form#registerForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:40:13.915377" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#registerForm input[name="password"]</arg>
+<arg>123456</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.887357" elapsed="0.062622"/>
+</kw>
+<kw name="Select From List By Value" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.950365" level="INFO">Selecting options from selection list 'css:form#registerForm select[name="profileType"]' by value family.</msg>
+<arg>css:form#registerForm select[name="profileType"]</arg>
+<arg>family</arg>
+<doc>Selects options from selection list ``locator`` by ``values``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.950144" elapsed="0.037873"/>
+</kw>
+<kw name="Submit Form" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:13.988820" level="INFO">Submitting form 'css:form#registerForm'.</msg>
+<arg>css:form#registerForm</arg>
+<doc>Submits a form identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:13.988434" elapsed="0.018092"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Familiar Teste</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:14.006692" elapsed="0.220114"/>
+</kw>
+<return>
+<value>${email}</value>
+<status status="PASS" start="2026-06-09T22:40:14.226907" elapsed="0.000061"/>
+</return>
+<msg time="2026-06-09T22:40:14.227115" level="INFO">${email} = familiar.20260609224013453169@teste.local</msg>
+<var>${email}</var>
+<status status="PASS" start="2026-06-09T22:40:13.452522" elapsed="0.774620"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:51.842679" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
+<msg time="2026-06-09T22:40:14.232581" level="INFO">Current page contains text 'Familiar Teste'.</msg>
+<arg>Familiar Teste</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.827512" elapsed="0.015289"/>
-</kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:46:51.843442" level="INFO">Conta criada com sucesso.</msg>
-<arg>Conta criada com sucesso.</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.843013" elapsed="0.000494"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:46:51.790285" elapsed="0.053492"/>
-</test>
-<test id="s1-t2" name="CT02 - Criação de conta da equipe - validacao" line="16">
-<kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:51.844790" level="INFO">Opening url 'http://localhost:3000'</msg>
-<arg>${URL}</arg>
-<doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.844635" elapsed="0.055534"/>
+<status status="PASS" start="2026-06-09T22:40:14.227251" elapsed="0.005419"/>
 </kw>
 <kw name="Page Should Contain" owner="SeleniumLibrary">
-<msg time="2026-05-27T19:46:51.910974" level="INFO">Current page contains text 'SOS Idoso'.</msg>
-<arg>SOS Idoso</arg>
+<msg time="2026-06-09T22:40:14.243240" level="INFO">Current page contains text 'idosos cadastrados'.</msg>
+<arg>idosos cadastrados</arg>
 <doc>Verifies that current page contains ``text``.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.900323" elapsed="0.010794"/>
+<status status="PASS" start="2026-06-09T22:40:14.232812" elapsed="0.010516"/>
 </kw>
-<kw name="Log" owner="BuiltIn">
-<msg time="2026-05-27T19:46:51.911790" level="INFO">Validacao do fluxo invalido conferida conforme modelagem</msg>
-<arg>Validacao do fluxo invalido conferida conforme modelagem</arg>
-<doc>Logs the given message with the given level.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.911357" elapsed="0.000558"/>
-</kw>
-<status status="PASS" start="2026-05-27T19:46:51.844042" elapsed="0.068044"/>
-</test>
-<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-05-27T19:46:51.912797" elapsed="2.243201"/>
+<status status="PASS" start="2026-06-09T22:40:14.243857" elapsed="2.232497"/>
 </kw>
-<status status="PASS" start="2026-05-27T19:46:50.686150" elapsed="3.470038"/>
+<status status="PASS" start="2026-06-09T22:40:14.243611" elapsed="2.233010"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:12.278996" elapsed="4.197791"/>
+</test>
+<test id="s1-t2" name="CT02 - Deve bloquear cadastro com senha menor que seis caracteres" line="12">
+<kw name="Abrir Sistema" owner="sos_idoso_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:16.479807" level="INFO">Opening browser 'chrome' to base url 'http://localhost:3000'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-09T22:40:16.479283" elapsed="2.221750"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-09T22:40:18.701579" elapsed="0.059048"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-06-09T22:40:18.761187" elapsed="0.436223"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>SOS Idoso</arg>
+<arg>${TIMEOUT}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.198078" elapsed="0.047596"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:16.478656" elapsed="2.767462"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:19.247619" level="INFO">Clicking element 'css:button[data-nav="auth"]'.</msg>
+<arg>css:button[data-nav="auth"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.246676" elapsed="0.204445"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:19.452006" level="INFO">Clicking element 'css:button[data-nav="auth-register"]'.</msg>
+<arg>css:button[data-nav="auth-register"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.451521" elapsed="0.094313"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:19.546639" level="INFO">Typing text 'Usuario Senha Curta' into text field 'css:form#registerForm input[name="name"]'.</msg>
+<arg>css:form#registerForm input[name="name"]</arg>
+<arg>Usuario Senha Curta</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.546152" elapsed="0.217617"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:19.764574" level="INFO">Typing text 'senha.curta@teste.local' into text field 'css:form#registerForm input[name="email"]'.</msg>
+<arg>css:form#registerForm input[name="email"]</arg>
+<arg>senha.curta@teste.local</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.764138" elapsed="0.148119"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:19.912936" level="INFO">Typing password into text field 'css:form#registerForm input[name="password"]'.</msg>
+<msg time="2026-06-09T22:40:19.953485" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>css:form#registerForm input[name="password"]</arg>
+<arg>123</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:19.912543" elapsed="0.124477"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-06-09T22:40:20.037602" level="INFO">Clicking button 'xpath://form[@id="registerForm"]//button[normalize-space()="Criar conta"]'.</msg>
+<arg>xpath://form[@id="registerForm"]//button[normalize-space()="Criar conta"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-09T22:40:20.037273" elapsed="0.129644"/>
+</kw>
+<kw name="Element Should Be Focused" owner="SeleniumLibrary">
+<arg>css:form#registerForm input[name="password"]</arg>
+<doc>Verifies that element identified by ``locator`` is focused.</doc>
+<status status="PASS" start="2026-06-09T22:40:20.167067" elapsed="0.018807"/>
+</kw>
+<kw name="Fechar Sistema" owner="sos_idoso_keywords" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-06-09T22:40:20.186561" elapsed="2.237480"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:20.186247" elapsed="2.238306"/>
+</kw>
+<status status="PASS" start="2026-06-09T22:40:16.477587" elapsed="5.947196"/>
+</test>
+<status status="PASS" start="2026-06-09T22:40:12.081909" elapsed="10.344539"/>
 </suite>
 <statistics>
 <total>
